@@ -1,0 +1,170 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+
+    --color-onyx: #111111;
+    --color-sand: #D6C6B8;
+    --color-champagne: #C9A66B;
+    --color-charcoal: #0d0d0d;
+}
+
+@layer base {
+    html { scroll-behavior: smooth; }
+    *, *::before, *::after { box-sizing: border-box; }
+}
+
+/* ── Keyframes ───────────────────────────────────────────────── */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+@keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+@keyframes pulseGold {
+    0%, 100% { opacity: 0.4; }
+    50%       { opacity: 1; }
+}
+
+/* ── Animation Utilities ─────────────────────────────────────── */
+.animate-fade-in-up {
+    animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.animate-fade-in {
+    animation: fadeIn 1s ease forwards;
+}
+.animate-marquee {
+    display: flex;
+    animation: marquee 35s linear infinite;
+}
+.animate-pulse-gold {
+    animation: pulseGold 2s ease-in-out infinite;
+}
+
+/* ── Scroll Reveal ───────────────────────────────────────────── */
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-28px);
+    transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-right {
+    opacity: 0;
+    transform: translateX(28px);
+    transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible,
+.reveal-left.visible,
+.reveal-right.visible {
+    opacity: 1;
+    transform: translate(0);
+}
+
+/* ── Navigation ──────────────────────────────────────────────── */
+.nav-scrolled {
+    background: rgba(17, 17, 17, 0.96) !important;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(201, 166, 107, 0.12);
+}
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+.btn-primary {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 2.25rem;
+    background: linear-gradient(135deg, #C9A66B 0%, #B8924D 100%);
+    color: #111111;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: all 0.35s ease;
+    cursor: pointer;
+    border: none;
+}
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #DEC08A 0%, #C9A66B 100%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+.btn-primary:hover::after { opacity: 1; }
+.btn-primary > * { position: relative; z-index: 1; }
+
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem 2.25rem;
+    border: 1px solid #C9A66B;
+    color: #C9A66B;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background: transparent;
+}
+.btn-outline:hover {
+    background: #C9A66B;
+    color: #111111;
+}
+
+/* ── Decorative ──────────────────────────────────────────────── */
+.gold-line {
+    width: 48px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #C9A66B, transparent);
+    flex-shrink: 0;
+}
+
+/* ── Cards ───────────────────────────────────────────────────── */
+.experience-card {
+    transition: background 0.4s ease, border-color 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid rgba(201, 166, 107, 0.08);
+}
+.experience-card:hover {
+    border-color: rgba(201, 166, 107, 0.4);
+    transform: translateY(-6px);
+    background: rgba(201, 166, 107, 0.04) !important;
+}
+
+/* ── Gallery ─────────────────────────────────────────────────── */
+.gallery-item { overflow: hidden; }
+.gallery-placeholder { transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+.gallery-item:hover .gallery-placeholder { transform: scale(1.06); }
+
+/* ── Transition delays ───────────────────────────────────────── */
+.stagger-1 { transition-delay: 0.08s; }
+.stagger-2 { transition-delay: 0.16s; }
+.stagger-3 { transition-delay: 0.24s; }
+.stagger-4 { transition-delay: 0.32s; }
+.stagger-5 { transition-delay: 0.40s; }
+.stagger-6 { transition-delay: 0.48s; }
