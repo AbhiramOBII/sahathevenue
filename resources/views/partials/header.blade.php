@@ -9,8 +9,118 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{{ $metaDescription ?? 'SAHA — An upscale event venue crafted for weddings, corporate events, private celebrations, cultural gatherings, and exclusive experiences.' }}">
-    <title>{{ $pageTitle ?? 'SAHA — The Art of Extraordinary Events' }}</title>
+
+    @php
+        $seoTitle       = $pageTitle       ?? 'SAHA — The Art of Extraordinary Events | Luxury Event Venue, Bengaluru';
+        $seoDescription = $metaDescription ?? 'SAHA is a premier luxury event venue in Bengaluru for weddings, corporate events, private celebrations, cultural gatherings, and exclusive dining experiences. Curated by Shridevi Patil.';
+        $seoUrl         = url()->current();
+        $seoImage       = asset('images/hero-image.jpg');
+    @endphp
+
+    <title>{{ $seoTitle }}</title>
+    <meta name="description"        content="{{ $seoDescription }}">
+    <meta name="keywords"           content="luxury event venue Bengaluru, wedding venue Bangalore, corporate event space, private celebration venue, cultural gathering hall, luxury dining Bengaluru, SAHA venue, Shridevi Patil events, premium banquet hall, event management Bangalore">
+    <meta name="robots"             content="index, follow">
+    <meta name="author"             content="SAHA — The Art of Extraordinary Events">
+    <meta name="theme-color"        content="#111111">
+
+    {{-- ── Canonical ── --}}
+    <link rel="canonical" href="{{ $seoUrl }}">
+
+    {{-- ── Geo / Local SEO ── --}}
+    <meta name="geo.region"         content="IN-KA">
+    <meta name="geo.placename"      content="Bengaluru, Karnataka, India">
+    <meta name="geo.position"       content="12.9716;77.5946">
+    <meta name="ICBM"               content="12.9716, 77.5946">
+
+    {{-- ── Open Graph ── --}}
+    <meta property="og:type"        content="business.business">
+    <meta property="og:site_name"   content="SAHA">
+    <meta property="og:url"         content="{{ $seoUrl }}">
+    <meta property="og:title"       content="{{ $seoTitle }}">
+    <meta property="og:description" content="{{ $seoDescription }}">
+    <meta property="og:image"       content="{{ $seoImage }}">
+    <meta property="og:image:width" content="1920">
+    <meta property="og:image:height"content="800">
+    <meta property="og:image:alt"   content="SAHA Luxury Event Venue — Bengaluru">
+    <meta property="og:locale"      content="en_IN">
+
+    {{-- ── Twitter Card ── --}}
+    <meta name="twitter:card"        content="summary_large_image">
+    <meta name="twitter:title"       content="{{ $seoTitle }}">
+    <meta name="twitter:description" content="{{ $seoDescription }}">
+    <meta name="twitter:image"       content="{{ $seoImage }}">
+    <meta name="twitter:image:alt"   content="SAHA Luxury Event Venue — Bengaluru">
+
+    {{-- ── JSON-LD Structured Data (built in PHP to avoid Blade parsing @ symbols) ── --}}
+    @php
+        $jsonLd = [
+            '@context' => 'https://schema.org',
+            '@graph'   => [
+                [
+                    '@type'         => ['LocalBusiness', 'EventVenue'],
+                    '@id'           => url('/') . '/#venue',
+                    'name'          => 'SAHA',
+                    'alternateName' => 'SAHA — The Art of Extraordinary Events',
+                    'description'   => $seoDescription,
+                    'url'           => url('/'),
+                    'telephone'     => '+919916285055',
+                    'email'         => 'shridevipatil.mg@gmail.com',
+                    'image'         => $seoImage,
+                    'logo'          => asset('images/saha-logo.png'),
+                    'priceRange'    => '₹₹₹₹',
+                    'address'       => [
+                        '@type'          => 'PostalAddress',
+                        'streetAddress'  => '4th Floor, Trinity Circle, Trinity Pothraj, #154, Old Madras Rd',
+                        'addressLocality'=> 'Bengaluru',
+                        'addressRegion'  => 'Karnataka',
+                        'postalCode'     => '560008',
+                        'addressCountry' => 'IN',
+                    ],
+                    'geo' => [
+                        '@type'    => 'GeoCoordinates',
+                        'latitude' => 12.9716,
+                        'longitude'=> 77.5946,
+                    ],
+                    'openingHoursSpecification' => [
+                        '@type'     => 'OpeningHoursSpecification',
+                        'dayOfWeek' => ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+                        'opens'     => '10:00',
+                        'closes'    => '19:00',
+                    ],
+                    'hasMap' => 'https://maps.google.com/?q=Trinity+Circle,+Old+Madras+Rd,+Bengaluru',
+                    'sameAs' => [],
+                ],
+                [
+                    '@type'       => 'WebSite',
+                    '@id'         => url('/') . '/#website',
+                    'url'         => url('/'),
+                    'name'        => 'SAHA',
+                    'description' => $seoDescription,
+                    'publisher'   => ['@id' => url('/') . '/#venue'],
+                ],
+                [
+                    '@type'       => 'WebPage',
+                    '@id'         => $seoUrl . '/#webpage',
+                    'url'         => $seoUrl,
+                    'name'        => $seoTitle,
+                    'description' => $seoDescription,
+                    'isPartOf'    => ['@id' => url('/') . '/#website'],
+                    'about'       => ['@id' => url('/') . '/#venue'],
+                    'breadcrumb'  => [
+                        '@type'           => 'BreadcrumbList',
+                        'itemListElement' => [[
+                            '@type'  => 'ListItem',
+                            'position' => 1,
+                            'name'   => 'Home',
+                            'item'   => url('/'),
+                        ]],
+                    ],
+                ],
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

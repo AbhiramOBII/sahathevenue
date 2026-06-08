@@ -758,13 +758,7 @@
                 {{-- Right — Enquiry Form --}}
                 <div class="reveal-right">
 
-                    {{-- Flash messages --}}
-                    @if(session('success'))
-                    <div style="padding:1rem 1.25rem;background:rgba(37,211,102,.08);
-                                border:1px solid rgba(37,211,102,.3);margin-bottom:.5rem;">
-                        <p style="margin:0;font-size:.85rem;color:#25D366;">{{ session('success') }}</p>
-                    </div>
-                    @endif
+                    {{-- Error flash (inline) --}}
                     @if(session('error'))
                     <div style="padding:1rem 1.25rem;background:rgba(220,50,50,.08);
                                 border:1px solid rgba(220,50,50,.3);margin-bottom:.5rem;">
@@ -903,5 +897,131 @@
     </section>
 
 </main>
+
+@if(session('success'))
+{{-- ── Enquiry Success Modal ── --}}
+<div id="enquiry-modal"
+     style="position:fixed;inset:0;z-index:99999;
+            display:flex;align-items:center;justify-content:center;
+            padding:1.5rem;
+            background:rgba(10,10,10,0.85);
+            backdrop-filter:blur(12px);
+            opacity:0;transition:opacity .45s ease;">
+
+    <div style="position:relative;max-width:520px;width:100%;
+                background:#111111;
+                border:1px solid rgba(201,166,107,.25);
+                padding:3.5rem 3rem;text-align:center;
+                transform:translateY(24px);transition:transform .5s cubic-bezier(.16,1,.3,1);"
+         id="enquiry-modal-box">
+
+        {{-- Gold top line --}}
+        <div style="position:absolute;top:0;left:10%;right:10%;height:1px;
+                    background:linear-gradient(90deg,transparent,#C9A66B,transparent);"></div>
+
+        {{-- Animated checkmark --}}
+        <div style="width:5rem;height:5rem;border-radius:50%;
+                    background:rgba(201,166,107,.08);border:1px solid rgba(201,166,107,.3);
+                    display:flex;align-items:center;justify-content:center;
+                    margin:0 auto 2rem;">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none"
+                 stroke="#C9A66B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+            </svg>
+        </div>
+
+        {{-- Eyebrow --}}
+        <p style="font-size:.6rem;letter-spacing:.45em;text-transform:uppercase;
+                  color:#C9A66B;margin-bottom:1rem;">Enquiry Received</p>
+
+        {{-- Headline --}}
+        <h2 class="font-serif"
+            style="font-size:clamp(1.75rem,4vw,2.5rem);color:#D6C6B8;
+                   font-weight:400;line-height:1.2;margin-bottom:1.25rem;">
+            Thank You,<br><em>We'll Be In Touch</em>
+        </h2>
+
+        {{-- Assurance message --}}
+        <p style="font-size:.9rem;color:rgba(255,255,255,.45);line-height:1.8;
+                  max-width:360px;margin:0 auto 2rem;">
+            Your enquiry has been received by our team. We personally review every request
+            and will reach out within <strong style="color:rgba(201,166,107,.8);">24 hours</strong>
+            to discuss your vision and begin crafting your experience.
+        </p>
+
+        {{-- Divider --}}
+        <div style="width:48px;height:1px;background:rgba(201,166,107,.3);margin:0 auto 2rem;"></div>
+
+        {{-- Contact nudge --}}
+        <p style="font-size:.75rem;color:rgba(255,255,255,.25);margin-bottom:2rem;line-height:1.7;">
+            Need immediate assistance? Call us at
+            <a href="tel:+919916285055"
+               style="color:rgba(201,166,107,.6);text-decoration:none;">+91 99162 85055</a>
+        </p>
+
+        {{-- Close button --}}
+        <button onclick="closeEnquiryModal()"
+                class="btn-primary"
+                style="margin:0 auto;">
+            <span>Close</span>
+        </button>
+
+        {{-- Corner X --}}
+        <button onclick="closeEnquiryModal()"
+                aria-label="Close"
+                style="position:absolute;top:1.25rem;right:1.25rem;
+                       background:none;border:none;cursor:pointer;
+                       color:rgba(201,166,107,.4);transition:color .25s;"
+                onmouseover="this.style.color='#C9A66B'"
+                onmouseout="this.style.color='rgba(201,166,107,.4)'">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.5">
+                <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+        </button>
+
+        {{-- Gold bottom line --}}
+        <div style="position:absolute;bottom:0;left:10%;right:10%;height:1px;
+                    background:linear-gradient(90deg,transparent,rgba(201,166,107,.15),transparent);"></div>
+    </div>
+</div>
+
+@push('scripts')
+<script>
+(function () {
+    const modal   = document.getElementById('enquiry-modal');
+    const modalBox = document.getElementById('enquiry-modal-box');
+
+    // Animate in on load
+    requestAnimationFrame(() => {
+        modal.style.opacity = '1';
+        modalBox.style.transform = 'translateY(0)';
+    });
+
+    // Scroll to contact section in background
+    const contact = document.getElementById('contact');
+    if (contact) contact.scrollIntoView({ behavior: 'instant', block: 'start' });
+
+    // Close on backdrop click
+    modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeEnquiryModal();
+    });
+
+    // Close on Escape
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeEnquiryModal();
+    });
+})();
+
+function closeEnquiryModal() {
+    const modal    = document.getElementById('enquiry-modal');
+    const modalBox = document.getElementById('enquiry-modal-box');
+    modal.style.opacity       = '0';
+    modalBox.style.transform  = 'translateY(24px)';
+    setTimeout(() => modal.remove(), 450);
+}
+</script>
+@endpush
+@endif
 
 @include('partials.footer')
