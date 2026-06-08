@@ -122,6 +122,11 @@
     @endphp
     <script type="application/ld+json">{!! json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 
+    {{-- ── Favicon ── --}}
+    <link rel="icon"             type="image/png" href="{{ asset('images/favicon.png') }}">
+    <link rel="shortcut icon"    type="image/png" href="{{ asset('images/favicon.png') }}">
+    <link rel="apple-touch-icon"                  href="{{ asset('images/favicon.png') }}">
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
